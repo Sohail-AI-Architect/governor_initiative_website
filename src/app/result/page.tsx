@@ -1,32 +1,38 @@
-import React from 'react'
-import Navbar from '../components/Navbar'
+﻿"use client";
 
+import React from "react";
+import Navbar from "../components/Navbar";
+
+/** Result lookup page (original UI preserved; demo-safe submit). */
 const Result = () => {
   return (
-    <div >
-     <Navbar/>
-        <form action="Result">
-        <div className='border border-gray-200 shadow-lg shadow-gray-400  ml-[30%] w-[40%] p-6 mt-7 mb-7'>
-        <div className='flex flex-col w-[100%]  mt-[6%] mb-[20px]'>
-            <h1 className='text-[25px] font-extrabold text-center text-[#044E83]'>Grand Entrance Exam Result</h1>
-            </div>
-        <div className='flex flex-col w-[100%]  mb-[20px]'>
-            <label htmlFor="Registration Number">Registration Number*</label>
-            <input type="text" placeholder='Registration Number' className='border border-slate-400 p-[10px] bg-gray-100 rounded-s rounded-e'/>
-            </div>
-            <div className='flex flex-col w-[100%] mb-[20px]'>
-            <label htmlFor="CNIC or B-Form Number">CNIC or B-Form Number*</label>
-            <input type="text" placeholder='CNIC or B-Form Number' className='border border-slate-400 p-[10px] bg-gray-100 rounded-s rounded-e'/>
-            </div>
-            <div className='flex flex-col w-[40%] ml-[30%] p-2  mt-[6%] mb-[20px]'>
-            <button className='bg-[#044E83]  font-extrabold text-white p-[10px]'>Get Result</button>
-            </div>
-            </div>
-        </form>
-       
+    <div>
+      <Navbar />
+      <form
+        action="#"
+        onSubmit={(e) => {
+          e.preventDefault();
+        }}
+      >
+        <div className="mb-7 ml-[5%] mt-7 w-[90%] border border-gray-200 p-6 shadow-lg shadow-gray-400 md:ml-[30%] md:w-[40%]">
+          <div className="mb-[20px] mt-[6%] flex w-[100%] flex-col">
+            <h1 className="text-center text-[25px] font-extrabold text-[#044E83]">Grand Entrance Exam Result</h1>
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="registrationNumber">Registration Number*</label>
+            <input id="registrationNumber" name="registrationNumber" type="text" placeholder="Registration Number" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]" />
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="cnicOrBForm">CNIC or B-Form Number*</label>
+            <input id="cnicOrBForm" name="cnicOrBForm" type="text" placeholder="CNIC or B-Form Number" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]" />
+          </div>
+          <div className="mb-[20px] mt-[6%] flex w-full justify-center p-2 md:ml-[30%] md:w-[40%]">
+            <button type="submit" className="w-full bg-[#044E83] p-[10px] font-extrabold text-white">Get Result</button>
+          </div>
+        </div>
+      </form>
     </div>
-    
-  )
-}
+  );
+};
 
-export default Result
+export default Result;

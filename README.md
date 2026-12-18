@@ -1,60 +1,125 @@
-🌐 Governor Initiative Website
+﻿# Governor Sindh Initiative Website
 
-This project is a responsive website designed to showcase the Governor’s Initiative Programs. It highlights modern educational opportunities, events, and resources aimed at promoting digital skills, innovation, and technology adoption.
+[![CI](https://github.com/Sohail-AI-Architect/governor_initiative_website/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/governor_initiative_website/actions/workflows/ci.yml)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 
-🚀 Features
+A responsive Next.js website for the **Governor Sindh Initiative** tuition-free IT education program. The project presents the program mission, course tracks, application flow, result lookup, and contact/social information in a clean public-facing experience.
 
-Responsive Design – Works seamlessly on desktop, tablet, and mobile.
+> **Phase-2 note:** This upgrade preserves the original/real UI design and content intent while improving code quality, SEO, accessibility, documentation, and CI reliability.
 
-Course Section – Displays offered programs such as Web Development, AI, and Cloud Computing.
+## What It Solves
 
-Events & News – Keeps users updated with initiative-related activities.
+- **Public program presence:** clearly communicates the Governor Sindh Initiative mission and available technology tracks.
+- **Course discovery:** showcases Core and Advanced courses with visual course cards.
+- **Application access:** provides a structured registration form UI for prospective students.
+- **Result lookup:** includes a registration/CNIC-based result lookup UI.
+- **Trust & maintainability:** adds SEO metadata, cleaner code, CI checks, and project documentation for client-grade handoff.
 
-Resource Hub – Provides learning materials and helpful links.
+## Screenshots
 
-Modern UI/UX – Clean and accessible interface with easy navigation.
+| Desktop (Home) | Mobile (Home) |
+|---|---|
+| ![Desktop home](docs/screenshots/home-desktop.png) | ![Mobile home](docs/screenshots/home-mobile.png) |
 
-🛠️ Tech Stack
+| Apply Page | Result Page |
+|---|---|
+| ![Apply page](docs/screenshots/apply-desktop.png) | ![Result page](docs/screenshots/result-desktop.png) |
 
-Frontend: HTML5, CSS3, JavaScript (with frameworks if applicable like React/Next.js).
+## Architecture
 
-Styling: Tailwind CSS / Bootstrap (or custom CSS).
+```mermaid
+flowchart LR
+    U[Visitor] --> N[Next.js App Router]
+    N --> H[Home Page]
+    N --> A[Apply Page]
+    N --> J[Jobs Page]
+    N --> R[Result Page]
 
-Deployment: Vercel / Netlify / GitHub Pages (based on your choice).
+    H --> NAV[Navbar]
+    H --> HERO[Hero + Program Copy]
+    H --> SLIDER[Event Image Slider]
+    H --> COURSES[Core/Advanced Course Cards]
+    A --> FORM1[Registration Form UI]
+    R --> FORM2[Result Lookup Form UI]
 
-📦 Installation & Setup
+    N --> SEO[Metadata / OG Image / Robots / Sitemap]
+    N --> FOOTER[Footer + Social Links]
+    CI[GitHub Actions CI] --> L[Lint]
+    CI --> T[Typecheck]
+    CI --> B[Build]
+```
 
-Clone the repository:
+## Tech Stack
 
-git clone https://github.com/yourusername/governor_initiative_website.git
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **UI:** React 18 + Tailwind CSS
+- **Components/Icons:** Radix UI primitives (available), Lucide/React Icons
+- **Slider:** React Slick + slick-carousel
+- **Quality:** ESLint (`next/core-web-vitals` + TypeScript), TypeScript `tsc --noEmit`, Next build
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`)
 
+## Project Structure
 
-Navigate into the project directory:
+```text
+src/app/
+  components/        # Navbar, hero sections, cards, slider, footer
+  apply/             # Registration form page
+  jobs/              # Jobs/internships page
+  result/            # Result lookup page
+  layout.tsx         # Root layout + SEO metadata
+  page.tsx           # Homepage composition
+  robots.ts          # Robots policy
+  sitemap.ts         # Sitemap
+  opengraph-image.tsx# Dynamic OG image
+public/images/       # Program/course images and branding assets
+docs/screenshots/    # README verification screenshots
+```
 
-cd governor_initiative_website
+## Local Setup
 
+```bash
+# 1) Install dependencies
+npm ci
 
-Install dependencies (if using a framework like React/Next.js):
-
-npm install
-
-
-Run the development server:
-
+# 2) Run development server
 npm run dev
+```
 
+Open http://localhost:3000.
 
-Open http://localhost:3000
- in your browser.
+## Quality Checks
 
-📸 Screenshots (Optional)
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-Add visuals of the homepage, courses section, and mobile view for better presentation.
+## Environment Variables
 
-🤝 Contributing
+No secrets are required for this static/public UI project.
 
-Contributions are welcome! Feel free to fork this repo and submit a pull request with improvements or new features.
+See [`.env.example`](./.env.example) for optional public configuration:
 
-📜 License
+- `NEXT_PUBLIC_SITE_URL` - canonical/OG base URL (defaults to `http://localhost:3000`)
 
-This project is licensed under the MIT License – free to use, modify, and distribute.
+## Security & Hygiene Notes
+
+- No secrets/tokens are committed.
+- Unused template/junk assets and dead files were removed.
+- Form pages are demo-safe (no fake external submission endpoint).
+- External links use safe `rel="noopener noreferrer"` where applicable.
+
+## Known Limitations
+
+- Apply/Result forms are UI/demo flows (no backend submission or real lookup integration).
+- "Get Admit Card" and social destinations are external links and depend on third-party availability.
+- Course dropdown links point to the official Governor Sindh Initiative website.
+
+## License
+
+MIT - see [LICENSE](./LICENSE).

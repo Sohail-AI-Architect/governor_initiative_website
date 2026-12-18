@@ -1,86 +1,104 @@
-import React from 'react'
-import Link from 'next/link'
-import Navbar from '../components/Navbar'
+﻿"use client";
+
+import React from "react";
+import Link from "next/link";
+import Navbar from "../components/Navbar";
+
+/** Apply page form (original UI preserved; demo-safe submit + fixed links). */
 const Apply = () => {
   return (
     <div>
-      <Navbar/>
-        <form action="form" className=' mb-[6%] ' >
-          <div className='border border-gray-200 shadow-lg shadow-gray-400  ml-[30%] w-[40%] p-6 mt-4'>
-        <div className='flex flex-col w-[100%]  mt-[6%] mb-[20px]'>
-            <h1 className='text-[25px] font-extrabold text-center text-[#044E83]'>Student Course Registration Form</h1>
-            <p className='text-center text-[14px]'>Already applied? <Link href="https://www.gmaill.com" className='underline text-blue-500'>Get Admit Card</Link></p>
+      <Navbar />
+      <form
+        action="#"
+        className="mb-[6%]"
+        onSubmit={(e) => {
+          e.preventDefault();
+        }}
+      >
+        <div className="ml-[5%] mt-4 w-[90%] border border-gray-200 p-6 shadow-lg shadow-gray-400 md:ml-[30%] md:w-[40%]">
+          <div className="mb-[20px] mt-[6%] flex w-[100%] flex-col">
+            <h1 className="text-center text-[25px] font-extrabold text-[#044E83]">Student Course Registration Form</h1>
+            <p className="text-center text-[14px]">
+              Already applied?{" "}
+              <Link href="https://mail.google.com" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">
+                Get Admit Card
+              </Link>
+            </p>
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="fullName">Full Name*</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Full Name" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]" />
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="fatherName">Father Name*</label>
+            <input id="fatherName" name="fatherName" type="text" placeholder="Father Name" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]" />
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="phone">Phone Number*</label>
+            <input id="phone" name="phone" type="tel" placeholder="+92 | Phone Number" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]" />
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="email">Email*</label>
+            <div className="flex flex-row">
+              <input id="email" name="email" type="email" placeholder="Email" className="w-[75%] rounded-s border border-slate-400 bg-gray-100 p-[10px]" />
+              <button type="button" className="w-[25%] items-center justify-center rounded-e border border-slate-300 bg-[#044E83] p-[10px] text-center text-[15px] text-white">Send OTP</button>
             </div>
-        <div className='flex flex-col w-[100%] mb-[20px]'>
-            <label htmlFor="Full Name">Full Name*</label>
-            <input type="text" placeholder='Full Name' className='border border-slate-400 p-[10px] bg-gray-100 rounded-s rounded-e'/>
-            </div>
-            <div className='flex flex-col w-[100%] mb-[20px]'>
-            <label htmlFor="Father Name">Father Name*</label>
-            <input type="text" placeholder='Father Name' className='border border-slate-400 p-[10px]  bg-gray-100 rounded-s rounded-e'/>
-            </div>
-            <div className='flex flex-col w-[100%] mb-[20px]'>
-            <label htmlFor="phone number">Phone Number*</label>
-            <input type="tel" placeholder='+92 | Phone Number' className='border border-slate-400 p-[10px]  bg-gray-100 rounded-s rounded-e'/>
-            </div>
-            <div className='flex flex-col w-[100%] mb-[20px]'>
-            <label htmlFor="Email">Email*</label>
-            <div className='flex flex-row'>
-            <input type="tel" placeholder='Email' className='border border-slate-400 p-[10px] w-[75%]  bg-gray-100 rounded-s '/>
-            <span className='border border-slate-300 bg-[#044E83] text-white text-center pt-[10px] pl-[10px] w-[25%] pr-[10px] rounded-e text-[15px] items-center justify-center'>Send OTP</span>
-            </div>
-            </div>
-            <div className='flex flex-col w-[100%] mb-[20px]'>
-            <label htmlFor="PTP">OTP*</label>
-            <input type="text" placeholder='OTP' className='border border-slate-400 p-[10px]  bg-gray-100 rounded-s rounded-e'/>
-            </div>
-            <div className='flex flex-col w-[100%]  mb-[20px]'>
-            <label htmlFor="CNIC or B-Form Number">CNIC or B-Form Number*</label>
-            <input type="tel" placeholder='CNIC or B-Form Number' className='border border-slate-400 p-[10px]  bg-gray-100 rounded-s rounded-e'/>
-            </div>
-            <div className='flex flex-col w-[100%] mb-[20px]'>
-            <label htmlFor="City">City*</label>
-        
-            <select name="city" id="city" className='p-[10px] border border-slate-400  bg-gray-100 rounded-s rounded-e'>
-           
-                <option value="Karachi">Karachi</option>
-                <option value="Lahor">Lahore</option>
-                <option value="Hyderabad">Hyderabad</option>
-                <option value="Islamabad">Islamabad</option>
-                <option value="Quetta">Quetta</option>
-             
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="otp">OTP*</label>
+            <input id="otp" name="otp" type="text" placeholder="OTP" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]" />
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="cnic">CNIC or B-Form Number*</label>
+            <input id="cnic" name="cnic" type="text" placeholder="CNIC or B-Form Number" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]" />
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="city">City*</label>
+            <select name="city" id="city" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]">
+              <option value="Karachi">Karachi</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Quetta">Quetta</option>
             </select>
-            </div>
-            <div className='flex flex-col w-[100%]  mb-[20px]'>
-            <label htmlFor="Date of Birth">Date of Birth*</label>
-            <input type="date" placeholder='mm/dd/yyyy'  className='border border-slate-400 p-[10px]  bg-gray-100 rounded-s rounded-e'/>
-            </div>
-            <div className='flex flex-col w-[100%] '>
-            <label htmlFor="Gender">Gender*</label>
-            </div>
-            <div className='flex flex-row ml-[30%] pl-[10px]  w-[100%] p-[10px] mb-[20px] '>
-            <div className='ml-[60px] '><input type="radio" value="Male" /><span className='ml-[10px]'>Male</span></div>
-           <div className='ml-[60px] '><input type="radio" value="Female"  className='border border-slate-400 p-[10px]'/><span className='ml-[10px]'>Female</span></div> 
-            </div>
-            <div className='flex flex-col w-[100%] mb-[20px]'>
-            <label htmlFor="Qualification">Highest Qualification*</label>
-            <select name="city" id="city" className='p-[10px] border border-slate-400  bg-gray-100 rounded-s rounded-e'>
-           <option value="Please Select">Please Select</option>
-           <option value="Under Middle (Under grade8)">Under Middle (Under grade8)</option>
-           <option value="Matric / 0 levels">Matric / O levels</option>
-           <option value="Intermadiate / A levels">Intermediate / A levels</option>
-           <option value="Undergraduate (Bachelor's)">Undergraduate (Bachelors)</option>
-           <option value="Graduate (Master's)">Graduate (Masters)</option>
-            <option value="Post-Graduate (Phd)">Post-Graduate (Phd)</option>
-       </select>
-            </div>
-            <div className='flex flex-col w-[100%] mt-[6%] mb-[20px]'>
-            <button className='bg-[#044E83] font-bold text-white p-[10px]'>SUBMIT</button>
-            </div>
-            </div>
-        </form>
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="dob">Date of Birth*</label>
+            <input id="dob" name="dob" type="date" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]" />
+          </div>
+          <div className="flex w-[100%] flex-col">
+            <label htmlFor="gender-male">Gender*</label>
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-row justify-center gap-8 p-[10px]">
+            <label className="flex items-center gap-2" htmlFor="gender-male">
+              <input id="gender-male" name="gender" type="radio" value="Male" />
+              <span>Male</span>
+            </label>
+            <label className="flex items-center gap-2" htmlFor="gender-female">
+              <input id="gender-female" name="gender" type="radio" value="Female" className="border border-slate-400 p-[10px]" />
+              <span>Female</span>
+            </label>
+          </div>
+          <div className="mb-[20px] flex w-[100%] flex-col">
+            <label htmlFor="qualification">Highest Qualification*</label>
+            <select name="qualification" id="qualification" className="rounded-s rounded-e border border-slate-400 bg-gray-100 p-[10px]">
+              <option value="Please Select">Please Select</option>
+              <option value="Under Middle (Under grade8)">Under Middle (Under grade8)</option>
+              <option value="Matric / O levels">Matric / O levels</option>
+              <option value="Intermediate / A levels">Intermediate / A levels</option>
+              <option value="Undergraduate (Bachelors)">Undergraduate (Bachelors)</option>
+              <option value="Graduate (Masters)">Graduate (Masters)</option>
+              <option value="Post-Graduate (Phd)">Post-Graduate (Phd)</option>
+            </select>
+          </div>
+          <div className="mb-[20px] mt-[6%] flex w-[100%] flex-col">
+            <button type="submit" className="bg-[#044E83] p-[10px] font-bold text-white">SUBMIT</button>
+          </div>
+        </div>
+      </form>
     </div>
-  )
-}
+  );
+};
 
-export default Apply
+export default Apply;

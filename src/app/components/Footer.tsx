@@ -1,48 +1,67 @@
-import React from 'react'
-import Link from 'next/link'
-import { CiFacebook } from "react-icons/ci";
-import { CiYoutube } from "react-icons/ci";
-import { CiLinkedin } from "react-icons/ci";
-import { FaInstagram } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa";
-import { CiMail } from "react-icons/ci";
+﻿import React from "react";
+import Link from "next/link";
+import { CiFacebook, CiYoutube, CiLinkedin, CiMail } from "react-icons/ci";
+import { FaInstagram, FaGithub } from "react-icons/fa";
+
+/** Site footer (original content and visual style preserved). */
 const Footer = () => {
   return (
-    <div className='fb bg-slate-200 flex justify-content-space-between'>
-        <div>
-            <h2 className='text-[22px] mt-5 mb-4 font-bold'>Core Courses</h2>
-            <ul>
-                <li className='mb-2'>Programming Fundamentals</li>
-                <li className='mb-2' >Web2 Using NextJS</li>
-                <li className='mb-2'>Earn as You Learn</li>
-            </ul>
-        </div>
-        <div>
-            <h2 className='text-[22px] mt-5 mb-4 font-bold'>Advanced Courses</h2>
-            <ul>
-                <li className='mb-2'>Web 3 and Metaverse</li>
-                <li className='mb-2'>Cloud-Native Computing</li>
-                <li className='mb-2'>Artificial Intelligence (AI) and Deep Learning</li>
-                <li className='mb-2'>Ambient Computing and IoT</li>
-                <li className='mb-2'>Genomics and Bionformatics </li>
-                <li className='mb-2'>Network Programmability and Automation</li>
-            </ul>
-        </div>
-        <div>
-            <h2 className='text-[22px] mt-5 mb-4 font-bold'>Social Links</h2>
-            <ul className='flex gap-2'>
-                <li className='mb-2 text-[25px] text-blue-700'><Link href="https://www.facebook.com/" target='_blank'><CiFacebook /></Link></li>
-                <li className='mb-2 text-[25px] text-red-500'><Link href="https://www.youtube.com/" target='_blank'><CiYoutube /></Link></li>
-                <li className='mb-2 text-[25px] text-blue-700'><Link href="https://www.linkedin.com/feed/" target='_blank'><CiLinkedin /></Link></li>
-                <li className='mb-2 text-[25px] text-orange-500'><Link href="https://www.instagram.com/" target='_blank'><FaInstagram /></Link></li>
-                <li className='mb-2 text-[25px] text-black-700'><Link href="https://github.com/iqrasohailwithcode" target='_blank'><FaGithub /></Link></li>
-            </ul>
-            <Link className='flex text-[16px] gap-2 text-blue-600 underline' href="https://sohailmahum8@gmail.com" target='_blank'><CiMail  className='mb-2 text-[25px] text-blue-700'/>sohailmahum8@gmail.com</Link>
+    <footer className="fb flex-wrap gap-8 bg-slate-200 px-6 py-6">
+      <div>
+        <h2 className="mb-4 mt-5 text-[22px] font-bold">Core Courses</h2>
+        <ul>
+          <li className="mb-2">Programming Fundamentals</li>
+          <li className="mb-2">Web2 Using NextJS</li>
+          <li className="mb-2">Earn as You Learn</li>
+        </ul>
+      </div>
+      <div>
+        <h2 className="mb-4 mt-5 text-[22px] font-bold">Advanced Courses</h2>
+        <ul>
+          <li className="mb-2">Web 3 and Metaverse</li>
+          <li className="mb-2">Cloud-Native Computing</li>
+          <li className="mb-2">Artificial Intelligence (AI) and Deep Learning</li>
+          <li className="mb-2">Ambient Computing and IoT</li>
+          <li className="mb-2">Genomics and Bionformatics </li>
+          <li className="mb-2">Network Programmability and Automation</li>
+        </ul>
+      </div>
+      <div>
+        <h2 className="mb-4 mt-5 text-[22px] font-bold">Social Links</h2>
+        <ul className="flex gap-2">
+          <li className="mb-2 text-[25px] text-blue-700">
+            <Link href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <CiFacebook />
+            </Link>
+          </li>
+          <li className="mb-2 text-[25px] text-red-500">
+            <Link href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <CiYoutube />
+            </Link>
+          </li>
+          <li className="mb-2 text-[25px] text-blue-700">
+            <Link href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <CiLinkedin />
+            </Link>
+          </li>
+          <li className="mb-2 text-[25px] text-orange-500">
+            <Link href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <FaInstagram />
+            </Link>
+          </li>
+          <li className="mb-2 text-[25px] text-black-700">
+            <Link href="https://github.com/iqrasohailwithcode" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <FaGithub />
+            </Link>
+          </li>
+        </ul>
+        <a className="flex gap-2 text-[16px] text-blue-600 underline" href="mailto:sohailmahum8@gmail.com">
+          <CiMail className="mb-2 text-[25px] text-blue-700" />
+          sohailmahum8@gmail.com
+        </a>
+      </div>
+    </footer>
+  );
+};
 
-            
-        </div>
-    </div>
-  )
-}
-
-export default Footer
+export default Footer;
