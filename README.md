@@ -1,4 +1,4 @@
-﻿# Governor Sindh Initiative Website
+# Governor Sindh Initiative Website
 
 [![CI](https://github.com/Sohail-AI-Architect/governor_initiative_website/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/governor_initiative_website/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
@@ -9,6 +9,12 @@
 A responsive Next.js website for the **Governor Sindh Initiative** tuition-free IT education program. The project presents the program mission, course tracks, application flow, result lookup, and contact/social information in a clean public-facing experience.
 
 > **Phase-2 note:** This upgrade preserves the original/real UI design and content intent while improving code quality, SEO, accessibility, documentation, and CI reliability.
+
+## Try the demo
+
+Compare the navigation and course layout on a small screen. The deployment notes explain how the project works under a GitHub Pages subpath.
+
+[Open the demo](https://sohail-ai-architect.github.io/governor_initiative_website/) · [Inspect CI runs](https://github.com/Sohail-AI-Architect/governor_initiative_website/actions)
 
 ## What It Solves
 
@@ -78,6 +84,17 @@ src/app/
 public/images/       # Program/course images and branding assets
 docs/screenshots/    # README verification screenshots
 ```
+
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [.env.example](.env.example) | `NEXT_PUBLIC_SITE_URL` | |
+
+</details>
 
 ## Local Setup
 
