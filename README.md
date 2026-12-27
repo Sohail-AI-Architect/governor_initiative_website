@@ -1,7 +1,7 @@
 ﻿# Governor Sindh Initiative Website
 
 [![CI](https://github.com/Sohail-AI-Architect/governor_initiative_website/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/governor_initiative_website/actions/workflows/ci.yml)
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
@@ -54,9 +54,9 @@ flowchart LR
 
 ## Tech Stack
 
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 16.5.3 (App Router)
 - **Language:** TypeScript
-- **UI:** React 18 + Tailwind CSS
+- **UI:** React 19 + Tailwind CSS
 - **Components/Icons:** Radix UI primitives (available), Lucide/React Icons
 - **Slider:** React Slick + slick-carousel
 - **Quality:** ESLint (`next/core-web-vitals` + TypeScript), TypeScript `tsc --noEmit`, Next build
